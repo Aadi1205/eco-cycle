@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>EcoCycle | E-Waste System</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <style>
+        :root {
+            --bg-1: #f3fff8;
+            --bg-2: #e8f2ff;
+            --ink: #0d2b22;
+            --muted: #4c6b63;
+            --primary: #0f8f67;
+            --primary-dark: #0b6f50;
+            --surface: #ffffff;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top right, var(--bg-2), transparent 45%),
+                radial-gradient(circle at bottom left, #ddffe6, transparent 40%),
+                linear-gradient(135deg, var(--bg-1), #ffffff);
+            color: var(--ink);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            padding: 24px;
+        }
+
+        .hero-card {
+            width: 100%;
+            max-width: 760px;
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 42px 34px;
+            box-shadow: 0 20px 50px rgba(9, 43, 34, 0.12);
+            border: 1px solid #dff3ea;
+            text-align: center;
+        }
+
+        .kicker {
+            display: inline-block;
+            background: #e7f8f1;
+            color: var(--primary-dark);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            max-width: 560px;
+            margin: 0 auto 28px;
+            font-size: 1.02rem;
+            line-height: 1.6;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-login {
+            background: #f1f5f9;
+            color: #1f2937;
+            border: 1px solid #d6dde6;
+        }
+
+        .btn-detect {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(15, 143, 103, 0.28);
+        }
+
+        .btn-detect:hover {
+            background: var(--primary-dark);
+            color: #fff;
+        }
+
+        .btn-register {
+            background: #fff5e8;
+            color: #8a4b00;
+            border: 1px solid #ffe0b8;
+        }
+
+        @media (max-width: 768px) {
+            .hero-card {
+                padding: 30px 20px;
+                border-radius: 16px;
+            }
+
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <main class="hero-card">
+        <span class="kicker">EcoCycle</span>
+        <h1>Smart E-Waste Management Platform</h1>
+        <p class="subtitle">
+            Track, analyze, and responsibly manage electronic waste with AI-assisted detection and sustainability-focused
+            workflows.
+        </p>
+
+        <div class="action-grid">
+            <a href="/login" class="action-btn btn-login">Login</a>
+            <a href="/detect" class="action-btn btn-detect">AI Detect E-Waste</a>
+            <a href="/register" class="action-btn btn-register">Register</a>
+        </div>
+    </main>
+
+</body>
+
+</html>

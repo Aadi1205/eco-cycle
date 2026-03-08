@@ -1,0 +1,106 @@
+<%- include("partials/header") %>
+
+<h2>Awareness & AR Education</h2>
+<p class="text-muted">Learn safe e-waste practices and explore a simple AR device model.</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-7">
+        <div class="card h-100 p-3">
+            <h4>Why E-Waste Awareness Matters</h4>
+            <ul class="mb-0">
+                <% facts.forEach(function(fact) { %>
+                    <li class="mb-2"><%= fact %></li>
+                <% }) %>
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card h-100 p-3">
+            <h4>3-Step Responsible Action</h4>
+            <ol class="mb-0">
+                <% tips.forEach(function(tip) { %>
+                    <li class="mb-2"><%= tip %></li>
+                <% }) %>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3 mb-4">
+    <h4>AR Device Learning</h4>
+    <p class="text-muted mb-3">Use your phone to launch AR and inspect a sample electronic device model.</p>
+
+    <model-viewer
+        src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+        ios-src="https://modelviewer.dev/shared-assets/models/Astronaut.usdz"
+        alt="AR learning model"
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        camera-controls
+        shadow-intensity="1"
+        style="width: 100%; height: 420px; background: #f5f7fa; border-radius: 8px;"
+    ></model-viewer>
+
+    <p class="mt-3 mb-0">
+        If AR does not open, your browser/device may not support WebXR or Scene Viewer. The 3D viewer still works for education.
+    </p>
+</div>
+
+<div class="card p-3">
+    <h4>Quick Awareness Check</h4>
+    <p class="text-muted">Answer the quiz to reinforce responsible disposal habits.</p>
+
+    <div class="mb-3">
+        <label class="form-label">1) What should you do first with an old device?</label>
+        <select id="q1" class="form-select">
+            <option value="">Select an answer</option>
+            <option value="a">Throw it in regular trash</option>
+            <option value="b">Try repair or reuse</option>
+            <option value="c">Burn it</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">2) Why should batteries be handled separately?</label>
+        <select id="q2" class="form-select">
+            <option value="">Select an answer</option>
+            <option value="a">They are lightweight</option>
+            <option value="b">They can leak toxic chemicals</option>
+            <option value="c">They are always reusable</option>
+        </select>
+    </div>
+
+    <button class="btn btn-primary" onclick="checkAwarenessQuiz()">Check Score</button>
+    <p id="quizResult" class="mt-3 mb-0 fw-semibold"></p>
+</div>
+
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<script>
+    function checkAwarenessQuiz() {
+        const q1 = document.getElementById("q1").value;
+        const q2 = document.getElementById("q2").value;
+
+        let score = 0;
+        if (q1 === "b") score += 1;
+        if (q2 === "b") score += 1;
+
+        const result = document.getElementById("quizResult");
+
+        if (!q1 || !q2) {
+            result.textContent = "Please answer both questions.";
+            result.className = "mt-3 mb-0 fw-semibold text-danger";
+            return;
+        }
+
+        if (score === 2) {
+            result.textContent = "Great. You scored 2/2 and understand safe e-waste practices.";
+            result.className = "mt-3 mb-0 fw-semibold text-success";
+            return;
+        }
+
+        result.textContent = `You scored ${score}/2. Review the awareness tips above and try again.`;
+        result.className = "mt-3 mb-0 fw-semibold text-warning";
+    }
+</script>
+
+<%- include("partials/footer") %>

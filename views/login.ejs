@@ -1,0 +1,89 @@
+<%- include("partials/header") %>
+
+<style>
+  .auth-wrap {
+    max-width: 520px;
+    margin: 24px auto 12px;
+  }
+
+  .auth-card {
+    background: #fff;
+    border: 1px solid #e3efe8;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 14px 30px rgba(12, 44, 30, 0.08);
+  }
+
+  .auth-title {
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .auth-subtitle {
+    color: #60756d;
+    margin-bottom: 20px;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: #203a31;
+  }
+
+  .form-control,
+  .form-select {
+    border-radius: 10px;
+    padding: 10px 12px;
+    border-color: #d7e7df;
+  }
+
+  .form-control:focus,
+  .form-select:focus {
+    border-color: #0f8f67;
+    box-shadow: 0 0 0 0.2rem rgba(15, 143, 103, 0.15);
+  }
+
+  .auth-btn {
+    width: 100%;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-weight: 700;
+  }
+
+  .auth-footnote {
+    margin-top: 14px;
+    text-align: center;
+    color: #60756d;
+    font-size: 0.95rem;
+  }
+
+  .auth-footnote a {
+    color: #0f8f67;
+    text-decoration: none;
+    font-weight: 600;
+  }
+</style>
+
+<section class="auth-wrap">
+  <div class="auth-card">
+    <h2 class="auth-title">Welcome Back</h2>
+    <p class="auth-subtitle">Sign in to continue managing e-waste operations.</p>
+
+    <form action="/login" method="POST">
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+
+      <button class="btn btn-success auth-btn">Login</button>
+    </form>
+
+    <p class="auth-footnote">New here? <a href="/register">Create an account</a></p>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

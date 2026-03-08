@@ -1,0 +1,76 @@
+<%- include("partials/header") %>
+
+<h2>Smart E-Waste Impact Calculator</h2>
+<p class="text-muted">Impact estimates are calculated from completed pickups.</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
+            <h5 class="mb-3">My CO2 Saved</h5>
+            <h3><%= myImpact.totals.co2.toFixed(2) %> kg</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
+            <h5 class="mb-3">My Toxic Waste Prevented</h5>
+            <h3><%= myImpact.totals.toxicWaste.toFixed(2) %> kg</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 p-3">
+            <h5 class="mb-3">My Energy Saved</h5>
+            <h3><%= myImpact.totals.energy.toFixed(2) %> kWh</h3>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3 mb-4">
+    <h4>My Recycling Summary</h4>
+    <p class="mb-1">Completed units recycled: <strong><%= myImpact.totals.units %></strong></p>
+    <p class="mb-1">Total CO2 saved: <strong><%= myImpact.totals.co2.toFixed(2) %> kg</strong></p>
+    <p class="mb-1">Total toxic waste prevented: <strong><%= myImpact.totals.toxicWaste.toFixed(2) %> kg</strong></p>
+    <p class="mb-0">Total energy saved: <strong><%= myImpact.totals.energy.toFixed(2) %> kWh</strong></p>
+</div>
+
+<div class="card p-3 mb-4">
+    <h4>My Device-wise Impact</h4>
+
+    <% if (myImpact.breakdown.length === 0) { %>
+        <p class="mb-0">No completed pickups yet. Verify a pickup to generate impact metrics.</p>
+    <% } else { %>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped mt-2 mb-0">
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>Units</th>
+                        <th>CO2 Saved (kg)</th>
+                        <th>Toxic Waste Prevented (kg)</th>
+                        <th>Energy Saved (kWh)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% myImpact.breakdown.forEach(function(item) { %>
+                        <tr>
+                            <td><%= item.label %></td>
+                            <td><%= item.units %></td>
+                            <td><%= item.co2.toFixed(2) %></td>
+                            <td><%= item.toxicWaste.toFixed(2) %></td>
+                            <td><%= item.energy.toFixed(2) %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    <% } %>
+</div>
+
+<div class="card p-3 mb-4">
+    <h4>Platform Impact</h4>
+    <p class="mb-1">Total completed units: <strong><%= platformImpact.totals.units %></strong></p>
+    <p class="mb-1">CO2 saved: <strong><%= platformImpact.totals.co2.toFixed(2) %> kg</strong></p>
+    <p class="mb-1">Toxic waste prevented: <strong><%= platformImpact.totals.toxicWaste.toFixed(2) %> kg</strong></p>
+    <p class="mb-0">Energy saved: <strong><%= platformImpact.totals.energy.toFixed(2) %> kWh</strong></p>
+</div>
+
+<%- include("partials/footer") %>

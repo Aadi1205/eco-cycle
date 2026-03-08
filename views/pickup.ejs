@@ -1,0 +1,50 @@
+<%- include("partials/header") %>
+
+    <h2>Pickup Requests</h2>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Device</th>
+            <th>QR Code</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <% pickups.forEach(function(pickup){ %>
+
+            <tr>
+
+                <td>
+                    <%= pickup.wasteId.device %>
+                </td>
+
+                <td>
+
+                    <img src="<%= pickup.qrCode %>" width="120">
+
+                </td>
+
+                <td>
+
+                    <%= pickup.status %>
+
+                </td>
+
+                <td>
+
+                    <a href="/verifyPickup/<%= pickup._id %>" class="btn btn-primary">
+
+                        Verify Pickup
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            <% }) %>
+
+    </table>
+
+    <%- include("partials/footer") %>

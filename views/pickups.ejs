@@ -1,0 +1,84 @@
+<%- include("partials/header") %>
+
+    <h2>Pickup Requests</h2>
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+
+            <tr>
+                <th>Device</th>
+                <th>QR Code</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <% pickups.forEach(function(pickup){ %>
+
+                <tr>
+
+                    <td>
+                        <%= pickup.wasteId ? pickup.wasteId.device : "Unknown Device" %>
+                    </td>
+
+                    <td>
+
+                        <% if(pickup.qrCode){ %>
+                            <img src="<%= pickup.qrCode %>" width="120">
+                            <% } else { %>
+                                No QR
+                                <% } %>
+
+                    </td>
+
+                    <td>
+
+                        <% if(pickup.status==="completed" ){ %>
+
+                            <span class="badge bg-success">
+                                Completed
+                            </span>
+
+                            <% } else { %>
+
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+
+                                <% } %>
+
+                    </td>
+
+                    <td>
+
+                        <% if(pickup.status==="completed" ){ %>
+
+                            <button class="btn btn-secondary" disabled>
+                                Verified
+                            </button>
+
+                            <% } else { %>
+
+                                <a href="/verifyPickup/<%= pickup._id %>" class="btn btn-success">
+
+                                    Verify Pickup
+
+                                </a>
+
+                                <% } %>
+
+                    </td>
+
+                </tr>
+
+                <% }) %>
+
+        </tbody>
+
+    </table>
+
+    <%- include("partials/footer") %>   

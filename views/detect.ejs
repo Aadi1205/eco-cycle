@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI E-Waste Detection</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+
+</head>
+
+<body>
+
+    <h2>Upload E-Waste Image</h2>
+
+    <input type="file" id="imageUpload">
+
+    <br><br>
+
+    <img id="preview" width="300">
+
+    <br><br>
+
+    <button onclick="detect()">Detect Device</button>
+
+    <h3 id="result"></h3>
+
+    <form action="/addWaste" method="POST">
+
+        <input type="hidden" name="device" id="deviceInput">
+
+        <label>Quantity</label>
+        <input type="number" name="quantity">
+
+        <br><br>
+
+        <label>Condition</label>
+
+        <select name="condition">
+            <option>Working</option>
+            <option>Broken</option>
+            <option>Old</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Submit Waste</button>
+
+    </form>
+
+    <script>
+
+        let model;
+
+        async function loadModel() {
+            model = await mobilenet.load();
+        }
+
+        loadModel();
+
+        document.getElementById("imageUpload").onchange = function (e) {
+
+            const reader = new FileReader();
+
+            reader.onload = function () {
+                document.getElementById("preview").src = reader.result;
+            }
+
+            reader.readAsDataURL(e.target.files[0]);
+
+        }
+
+        async function detect() {
+
+            const img = document.getElementById("preview");
+
+            const predictions = await model.classify(img);
+
+            const device = predictions[0].className;
+
+            const confidence = (predictions[0].probability * 100).toFixed(2);
+
+            document.getElementById("result").innerText =
+                "Detected: " + device + " (" + confidence + "%)";
+
+            document.getElementById("deviceInput").value = device;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

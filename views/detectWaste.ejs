@@ -1,0 +1,158 @@
+<%- include("partials/header") %>
+
+    <h2>AI E-Waste Detection (<%= useGemini ? 'Gemini' : 'Grok' %>)</h2>
+
+    <input type="file" id="imageUpload" class="form-control" accept="image/*">
+
+    <br>
+
+    <img id="preview" width="320" style="max-width:100%; border-radius:8px;">
+
+    <br><br>
+
+    <button id="detectBtn" class="btn btn-primary">Detect Device</button>
+    <p id="statusText" class="mt-2 mb-0 text-muted">Upload an image and click Detect Device.</p>
+
+    <br><br>
+
+    <div class="card p-3">
+        <h4 id="result"></h4>
+    </div>
+
+    <br>
+
+    <div class="card p-3" id="analysisCard" style="display:none;">
+        <h4 class="mb-3">Device Sustainability Analysis</h4>
+
+        <p class="mb-1"><strong>Detected Brand/Model:</strong> <span id="brandName"></span></p>
+        <p class="mb-1"><strong>Detected Type:</strong> <span id="detectedType"></span></p>
+        <p class="mb-1"><strong>Recyclable:</strong> <span id="recyclableStatus"></span></p>
+        <p class="mb-1"><strong>Hazard Level:</strong> <span id="hazardLevel"></span></p>
+        <p class="mb-1"><strong>Carbon Emission Risk:</strong> <span id="carbonRisk"></span></p>
+        <p class="mb-3"><strong>Notes:</strong> <span id="analysisNotes"></span></p>
+
+        <h5 class="mb-2">Material Recovery Potential</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped mb-0">
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Estimated Presence</th>
+                    </tr>
+                </thead>
+                <tbody id="materialTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <br>
+
+    <a href="/addWaste" class="btn btn-success">Submit Waste</a>
+
+    <script>
+        const useGemini = "<%= useGemini %>" === "true";
+        let selectedFile = null;
+
+        function setStatus(message, isError) {
+            const status = document.getElementById("statusText");
+            status.innerText = message;
+            status.className = isError ? "mt-2 mb-0 text-danger" : "mt-2 mb-0 text-muted";
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const dataUrl = String(reader.result || "");
+                    const base64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : "";
+                    resolve(base64);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderMaterialTable(materials) {
+            const tableBody = document.getElementById("materialTableBody");
+            tableBody.innerHTML = "";
+
+            Object.entries(materials || {}).forEach(([material, value]) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `<td>${material}</td><td>${value}</td>`;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function renderAnalysis(data) {
+            document.getElementById("brandName").innerText = data.brandName || "Unknown";
+            document.getElementById("detectedType").innerText = data.detectedType || "Unknown";
+            document.getElementById("recyclableStatus").innerText = data.recyclable || "Unknown";
+            document.getElementById("hazardLevel").innerText = data.hazardLevel || "Unknown";
+            document.getElementById("carbonRisk").innerText = data.carbonEmissionRisk || "Unknown";
+            document.getElementById("analysisNotes").innerText = data.notes || "No notes provided.";
+
+            renderMaterialTable(data.materialRecoveryPotential || {});
+            document.getElementById("analysisCard").style.display = "block";
+        }
+
+        document.getElementById("imageUpload").addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0] ? e.target.files[0] : null;
+            selectedFile = file;
+
+            if (!file) {
+                setStatus("No file selected.", true);
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                document.getElementById("preview").src = reader.result;
+                setStatus("Image loaded. Click Detect Device.", false);
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById("detectBtn").addEventListener("click", async () => {
+            try {
+                if (!selectedFile) {
+                    setStatus("Please upload an image first.", true);
+                    return;
+                }
+
+                setStatus("Analyzing image with " + (useGemini ? "Gemini" : "Grok") + "...", false);
+                document.getElementById("result").innerText = "";
+
+                const imageBase64 = await fileToBase64(selectedFile);
+
+                const apiEndpoint = useGemini ? "/api/detect/gemini" : "/api/detect/grok";
+                const response = await fetch(apiEndpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        imageBase64,
+                        mimeType: selectedFile.type || "image/jpeg",
+                    }),
+                });
+
+                const payload = await response.json();
+
+                if (!response.ok) {
+                    const errorText =
+                        (payload && payload.message) ||
+                        (payload && payload.error) ||
+                        "Detection failed.";
+                    throw new Error(errorText);
+                }
+
+                document.getElementById("result").innerText = `Detected: ${payload.detectedType} | Brand: ${payload.brandName}`;
+                renderAnalysis(payload);
+                setStatus("Detection complete.", false);
+            } catch (error) {
+                document.getElementById("result").innerText = "Detection failed.";
+                setStatus(error.message || "Detection failed. Check server logs and API key.", true);
+                console.error(error);
+            }
+        });
+    </script>
+
+    <%- include("partials/footer") %>

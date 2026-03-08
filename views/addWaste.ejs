@@ -1,0 +1,53 @@
+<%- include("partials/header") %>
+
+    <h2>Submit E-Waste</h2>
+
+    <form action="/addWaste" method="POST">
+
+        <div class="mb-3">
+
+            <label>Device</label>
+
+            <input type="text" name="device" class="form-control" required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Quantity</label>
+
+            <input type="number" name="quantity" class="form-control" required>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>Condition</label>
+
+            <select name="condition" class="form-control">
+
+                <option>Working</option>
+                <option>Broken</option>
+                <option>Old</option>
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label>City</label>
+
+            <input type="text" name="city" class="form-control" placeholder="e.g. Shirpur" required>
+
+        </div>
+
+        <button class="btn btn-success">
+
+            Submit Waste
+
+        </button>
+
+    </form>
+
+    <%- include("partials/footer") %>

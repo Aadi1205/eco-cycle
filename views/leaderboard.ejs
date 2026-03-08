@@ -1,0 +1,29 @@
+<%- include("partials/header") %>
+
+    <h2>Top Recyclers</h2>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>User</th>
+            <th>Points</th>
+        </tr>
+
+        <% users.forEach(function(user){ %>
+
+            <tr>
+
+                <td>
+                    <%= user.name %>
+                </td>
+                <td>
+                    <%= user.points %>
+                </td>
+
+            </tr>
+
+            <% }) %>
+
+    </table>
+
+    <%- include("partials/footer") %>

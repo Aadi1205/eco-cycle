@@ -1,0 +1,54 @@
+<%- include("partials/header") %>
+
+    <h2>Waste Dashboard</h2>
+
+    <a href="/addWaste" class="btn btn-success">Add Waste</a>
+
+    <br><br>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Device</th>
+            <th>Quantity</th>
+            <th>Condition</th>
+            <th>User</th>
+            <th>Pickup</th>
+        </tr>
+
+        <% wastes.forEach(function(waste){ %>
+
+            <tr>
+
+                <td>
+                    <%= waste.device %>
+                </td>
+                <td>
+                    <%= waste.quantity %>
+                </td>
+                <td>
+                    <%= waste.condition %>
+                </td>
+                <td>
+                    <%= waste.userId ? waste.userId.name : "Unknown" %>
+                </td>
+
+                <td>
+
+                    <form action="/requestPickup" method="POST">
+
+                        <input type="hidden" name="wasteId" value="<%= waste._id %>">
+
+                        <button class="btn btn-primary">Request Pickup</button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            <% }) %>
+
+    </table>
+
+    <%- include("partials/footer") %>
